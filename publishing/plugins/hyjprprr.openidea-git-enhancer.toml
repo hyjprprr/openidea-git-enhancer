@@ -8,4 +8,4 @@ version = "0.1.0"
 # From the release asset URL printed by the release workflow
 package = "https://github.com/hyjprprr/openidea-git-enhancer/releases/download/v0.1.0/hyjprprr.openidea-git-enhancer-0.1.0.oiplugin"
 # From: sha256sum hyjprprr.openidea-git-enhancer-0.1.0.oiplugin
-sha256 = "<SHA256_FROM_RELEASE>"
+sha256 = "d5dd0b4c7e9e3dd00bb78236bb846bcc631883e22fc5d3bddda2abe2ca13da91"
