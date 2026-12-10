@@ -2,5 +2,5 @@
 name = "hyjprprr"
 owners = ["hyjprprr"]
 # Replace with the public key printed by: openidea-plugin keygen hyjprprr.key
-keys = ["<PUBLIC_KEY_FROM_KEYGEN>"]
+keys = ["UyHz9P4oJiLitCRnxIBOPxk6tUA8TNrBq94Lu+GIR/g="]
 revoked-keys = []
