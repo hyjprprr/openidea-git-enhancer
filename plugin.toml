@@ -1,0 +1,20 @@
+id = "hyjprprr.openidea-git-enhancer"
+name = "Git Enhancer: branches & inline blame"
+version = "0.1.0"
+description = "Adds each Git module's branch to the Project tree and inline blame (author, date, commit subject) on the caret line."
+authors = ["hyjprprr"]
+license = "MIT"
+categories = ["vcs", "tools"]
+icon = "icon.svg"
+engines.openidea = "^1.22"
+wasm = "dist/plugin.wasm"
+activation = [
+  "on-event:file-opened",
+  "on-event:file-saved",
+  "on-event:vcs-changed",
+  "on-event:caret-moved",
+]
+
+[capabilities]
+required = ["project.read", "vcs.read", "events", "editor.read", "process:git"]
+optional = []

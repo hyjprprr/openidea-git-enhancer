@@ -1,0 +1,60 @@
+name: Build and release plugin
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+env:
+  OPENIDEA_CLI_VERSION: v0.1.59
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-wasip2
+
+      - name: Install openidea-plugin CLI
+        run: |
+          curl -fsSL "https://github.com/l0ng-ai/openidea/releases/download/${OPENIDEA_CLI_VERSION}/openidea-plugin-linux-x86_64.gz" \
+            | gzip -d > "$RUNNER_TEMP/openidea-plugin"
+          chmod +x "$RUNNER_TEMP/openidea-plugin"
+          "$RUNNER_TEMP/openidea-plugin" --version
+
+      - name: Test
+        run: cargo test
+
+      - name: Build and check component
+        run: |
+          "$RUNNER_TEMP/openidea-plugin" build
+          "$RUNNER_TEMP/openidea-plugin" check
+
+      - name: Restore signing key
+        run: |
+          printf '%s' "${{ secrets.OPENIDEA_PUBLISHER_KEY }}" > hyjprprr.key
+          chmod 600 hyjprprr.key
+
+      - name: Pack signed package
+        run: |
+          "$RUNNER_TEMP/openidea-plugin" pack . --key hyjprprr.key --publisher hyjprprr
+          PKG=$(ls hyjprprr.openidea-git-enhancer-*.oiplugin)
+          echo "PACKAGE=$PKG" >> "$GITHUB_ENV"
+          echo "SHA256=$(sha256sum "$PKG" | cut -d' ' -f1)" >> "$GITHUB_ENV"
+
+      - name: Create GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ env.PACKAGE }}
+          generate_release_notes: true
+
+      - name: Print registry values
+        run: |
+          echo "package: https://github.com/${{ github.repository }}/releases/download/${{ github.ref_name }}/${{ env.PACKAGE }}"
+          echo "sha256: ${{ env.SHA256 }}"
