@@ -20,4 +20,4 @@ sha256 = "ed353d1dfed8fdb3c6b5703dceeee8d5accb9250d08f8389627298f9a7449c2f"
 version = "0.1.2"
 # Refreshes Project-tree branch notes after activation without requiring a file to be opened first.
 package = "https://github.com/hyjprprr/openidea-git-enhancer/releases/download/v0.1.2/hyjprprr.openidea-git-enhancer-0.1.2.oiplugin"
-sha256 = "<SHA256_FROM_RELEASE>"
+sha256 = "161ada8a6a0773e5970ab8b6e2171c72e5c27a32415ae9a64441c81349f968d9"
