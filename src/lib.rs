@@ -21,6 +21,7 @@ impl Plugin for GitEnhancer {
             EventKind::FileSaved,
             EventKind::VcsChanged,
             EventKind::CaretMoved,
+            EventKind::ProjectTreeExpanded,
         ] {
             if let Err(err) = host::subscribe(kind) {
                 host::log(
@@ -30,6 +31,16 @@ impl Plugin for GitEnhancer {
             }
         }
         self.branches.refresh();
+        // Repositories may still be discovered after activation (project indexing).
+        // Retry a couple of times so the tree notes appear without opening a file first.
+        for (id, delay) in [("branches.refresh.1", 1_200), ("branches.refresh.2", 5_000)] {
+            if let Err(err) = host::schedule(id, delay) {
+                host::log(
+                    LogLevel::Warn,
+                    &format!("git-enhancer: schedule {id}: {err}"),
+                );
+            }
+        }
         Ok(())
     }
 
@@ -61,6 +72,16 @@ impl Plugin for GitEnhancer {
                 Event::Other { kind, data } if kind == "caret-moved" => {
                     if let Some((path, line, true)) = parse_caret(data) {
                         self.blame.show_at(&path, line);
+                    }
+                }
+                Event::Other { kind, .. } if kind == "project-tree-expanded" => {
+                    self.branches.refresh();
+                }
+                Event::Other { kind, data } if kind == "timer" => {
+                    if serde_json::from_str::<String>(data)
+                        .is_ok_and(|id| id.starts_with("branches.refresh"))
+                    {
+                        self.branches.refresh();
                     }
                 }
                 _ => {}

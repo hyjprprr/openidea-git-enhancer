@@ -15,3 +15,9 @@ version = "0.1.1"
 # Fixes inline-blame attribution for unsaved buffer edits.
 package = "https://github.com/hyjprprr/openidea-git-enhancer/releases/download/v0.1.1/hyjprprr.openidea-git-enhancer-0.1.1.oiplugin"
 sha256 = "ed353d1dfed8fdb3c6b5703dceeee8d5accb9250d08f8389627298f9a7449c2f"
+
+[[versions]]
+version = "0.1.2"
+# Refreshes Project-tree branch notes after activation without requiring a file to be opened first.
+package = "https://github.com/hyjprprr/openidea-git-enhancer/releases/download/v0.1.2/hyjprprr.openidea-git-enhancer-0.1.2.oiplugin"
+sha256 = "<SHA256_FROM_RELEASE>"
