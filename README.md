@@ -26,9 +26,9 @@ cargo +stable-x86_64-pc-windows-gnu build --release --target wasm32-wasip2
 校验产物是 component：`od -An -tx1 -N8 dist/plugin.wasm` 应以 `00 61 73 6d 0d 00 01 00` 开头。
 
 安装：把 `plugin.toml`、`icon.svg`、`dist/plugin.wasm` 放到
-`%APPDATA%\ai.l0ng.openidea\plugins\hyjprprr.openidea-git-enhancer\0.1.0\`，然后 Reload/重启 IDE，信任项目并批准 `project.read`、`vcs.read`、`events`、`editor.read`、`process:git` 权限。
+`%APPDATA%\ai.l0ng.openidea\plugins\hyjprprr.openidea-git-enhancer\0.1.1\`，然后 Reload/重启 IDE，信任项目并批准 `project.read`、`vcs.read`、`events`、`editor.read`、`process:git` 权限。
 
-`process:git` 是必要的：IDE 的 `vcs.blame` 只认项目根仓库，在"根目录非仓库、模块各是仓库"的工作区里永远返回空，所以行内 blame 改为在文件所属模块仓库里执行 `git blame --line-porcelain -L N,N`。
+`process:git` 是必要的：IDE 的 `vcs.blame` 只认项目根仓库，在"根目录非仓库、模块各是仓库"的工作区里永远返回空，所以行内 blame 改为在文件所属模块仓库里执行 `git blame --contents - --line-porcelain -L N,N`，并把编辑器当前缓冲区文本通过 stdin 传给 git——这样即使文件有未保存的插入/删除，光标所在行也能对应到正确的提交和作者，而不是磁盘上同一行号的内容。
 
 ## 兼容性
 

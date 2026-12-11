@@ -1,6 +1,6 @@
 id = "hyjprprr.openidea-git-enhancer"
 name = "Git Enhancer: branches & inline blame"
-version = "0.1.0"
+version = "0.1.1"
 description = "Adds each Git module's branch to the Project tree and inline blame (author, date, commit subject) on the caret line."
 authors = ["hyjprprr"]
 license = "MIT"
