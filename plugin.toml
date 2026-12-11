@@ -9,6 +9,8 @@ icon = "icon.svg"
 engines.openidea = "^1.22"
 wasm = "dist/plugin.wasm"
 activation = [
+  "on-startup-finished",
+  "on-schedule:60",
   "on-event:file-opened",
   "on-event:file-saved",
   "on-event:vcs-changed",

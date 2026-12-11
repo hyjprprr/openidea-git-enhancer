@@ -67,7 +67,7 @@ impl Plugin for GitEnhancer {
                     self.branches.refresh();
                     self.blame.invalidate_all();
                 }
-                Event::FileOpened(_) => self.branches.refresh(),
+                Event::FileOpened(_) | Event::Scheduled => self.branches.refresh(),
                 Event::FileSaved(path) => self.blame.invalidate_file(path),
                 Event::Other { kind, data } if kind == "caret-moved" => {
                     if let Some((path, line, true)) = parse_caret(data) {
